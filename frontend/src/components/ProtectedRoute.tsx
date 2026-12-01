@@ -15,7 +15,7 @@ export function ProtectedRoute({ children, requireAdmin = false }: ProtectedRout
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-3 border-teal-600 border-t-transparent" />
+          <div className="h-9 w-9 animate-spin rounded-full border-3 border-blue-600 border-t-transparent dark:border-blue-400 dark:border-t-transparent" />
           <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
             Restoring your session…
           </p>

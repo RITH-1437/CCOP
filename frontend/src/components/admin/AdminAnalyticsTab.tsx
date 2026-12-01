@@ -64,7 +64,7 @@ export function AdminAnalyticsTab() {
           <button
             type="button"
             onClick={loadAnalytics}
-            className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white"
+            className="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800 dark:bg-blue-600"
           >
             Retry
           </button>
@@ -112,19 +112,19 @@ export function AdminAnalyticsTab() {
 
       {/* 4 KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
               Total Opportunities
             </span>
-            <Compass className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+            <Compass className="h-4 w-4 text-blue-600 dark:text-blue-400" />
           </div>
           <p className="font-display mt-2 text-3xl font-bold text-slate-900 dark:text-white">
             {kpis.total_opportunities.toLocaleString()}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
               Active / Published
@@ -136,19 +136,19 @@ export function AdminAnalyticsTab() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
               Registered Users
             </span>
-            <Users className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+            <Users className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
           </div>
           <p className="font-display mt-2 text-3xl font-bold text-slate-900 dark:text-white">
             {kpis.total_users.toLocaleString()}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
               Tracked Applications
@@ -163,7 +163,7 @@ export function AdminAnalyticsTab() {
 
       {/* SVG Category Distribution + Breakdowns */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
           <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
             Opportunities by Category
           </h3>
@@ -233,7 +233,7 @@ export function AdminAnalyticsTab() {
                         className={
                           isHovered
                             ? 'fill-amber-500 transition-colors'
-                            : 'fill-teal-600 transition-colors dark:fill-teal-500'
+                            : 'fill-blue-600 transition-colors dark:fill-blue-500'
                         }
                       />
                       <text
@@ -262,7 +262,7 @@ export function AdminAnalyticsTab() {
 
         {/* Application Funnel & Opportunity Status */}
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
               Application Funnel
             </h3>
@@ -279,7 +279,7 @@ export function AdminAnalyticsTab() {
                     </div>
                     <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                       <div
-                        className="h-full rounded-full bg-teal-600 dark:bg-teal-500"
+                        className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -289,7 +289,7 @@ export function AdminAnalyticsTab() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
               Opportunity Status
             </h3>
@@ -312,9 +312,9 @@ export function AdminAnalyticsTab() {
 
       {/* Top Organizations & Upcoming Deadlines */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <h3 className="font-display flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-            <Building2 className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+            <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             Top Organizations
           </h3>
           <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
@@ -342,7 +342,7 @@ export function AdminAnalyticsTab() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <h3 className="font-display flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
             <CalendarClock className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             Upcoming Deadlines
@@ -367,7 +367,7 @@ export function AdminAnalyticsTab() {
                         <td className="py-2.5 pr-3">
                           <Link
                             to={`/opportunities/${opp.slug}`}
-                            className="line-clamp-1 font-semibold text-slate-900 hover:text-teal-700 dark:text-slate-100 dark:hover:text-teal-400"
+                            className="line-clamp-1 font-semibold text-slate-900 transition-colors hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-400"
                           >
                             {opp.title}
                           </Link>
@@ -389,9 +389,9 @@ export function AdminAnalyticsTab() {
       </div>
 
       {/* Recent Activity Feed */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <h3 className="font-display flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-          <Activity className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+          <Activity className="h-4 w-4 text-blue-600 dark:text-blue-400" />
           Recent Platform Activity
         </h3>
         <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">

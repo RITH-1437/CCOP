@@ -47,12 +47,13 @@ export function Pagination({
         ) : null}
       </p>
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
         <button
           type="button"
           disabled={currentPage <= 1}
           onClick={() => onPageChange(currentPage - 1)}
-          className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          aria-label="Previous page"
+          className="inline-flex h-10 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 sm:h-9 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">Previous</span>
@@ -62,6 +63,7 @@ export function Pagination({
           item === 'ellipsis' ? (
             <span
               key={`ellipsis-${idx}`}
+              aria-hidden="true"
               className="px-2 text-sm text-slate-400 dark:text-slate-500"
             >
               …
@@ -72,10 +74,11 @@ export function Pagination({
               type="button"
               onClick={() => onPageChange(item)}
               aria-current={item === currentPage ? 'page' : undefined}
-              className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2.5 text-sm font-medium transition-colors ${
+              aria-label={`Page ${item}`}
+              className={`inline-flex h-10 min-w-10 items-center justify-center rounded-lg px-2.5 text-sm font-medium transition-colors sm:h-9 sm:min-w-9 ${
                 item === currentPage
-                  ? 'bg-teal-700 text-white shadow-sm dark:bg-teal-600'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                  ? 'bg-blue-700 text-white shadow-sm dark:bg-blue-600'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-800 dark:hover:bg-slate-800'
               }`}
             >
               {item}
@@ -87,7 +90,8 @@ export function Pagination({
           type="button"
           disabled={currentPage >= lastPage}
           onClick={() => onPageChange(currentPage + 1)}
-          className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          aria-label="Next page"
+          className="inline-flex h-10 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 sm:h-9 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
           <span className="hidden sm:inline">Next</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />

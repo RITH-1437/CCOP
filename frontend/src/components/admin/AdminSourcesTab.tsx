@@ -67,6 +67,15 @@ export function AdminSourcesTab() {
     loadAll();
   }, []);
 
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !saving) setModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalOpen, saving]);
+
   const openModal = (src?: OpportunitySource) => {
     if (src) {
       setEditingSource(src);
@@ -178,7 +187,7 @@ export function AdminSourcesTab() {
             type="button"
             disabled={syncingAll}
             onClick={() => handleSyncNow()}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 text-sm font-semibold text-teal-800 hover:bg-teal-100 disabled:opacity-60 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-100 disabled:opacity-60 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-950"
           >
             <RefreshCw className={`h-4 w-4 ${syncingAll ? 'animate-spin' : ''}`} />
             {syncingAll ? 'Syncing…' : 'Sync Now'}
@@ -187,7 +196,7 @@ export function AdminSourcesTab() {
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600"
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             <Plus className="h-4 w-4" />
             Add Source
@@ -197,16 +206,16 @@ export function AdminSourcesTab() {
 
       {/* Live Sync Summary Banner */}
       {syncSummary ? (
-        <div className="rounded-2xl border border-teal-200 bg-teal-50/70 p-4 dark:border-teal-800/70 dark:bg-teal-950/30">
+        <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 shadow-xs dark:border-blue-800/70 dark:bg-blue-950/30">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-bold text-teal-900 dark:text-teal-200">
+            <p className="text-sm font-bold text-blue-900 dark:text-blue-200">
               Last Sync Summary: {syncSummary.total_imported} imported from{' '}
               {syncSummary.synced_sources} source(s)
             </p>
             <button
               type="button"
               onClick={() => setSyncSummary(null)}
-              className="text-xs font-medium text-teal-700 hover:underline dark:text-teal-300"
+              className="text-xs font-medium text-blue-700 hover:underline dark:text-blue-300"
             >
               Dismiss
             </button>
@@ -248,10 +257,10 @@ export function AdminSourcesTab() {
             </p>
           </div>
         ) : (
-          sources.map((src) => (
+            sources.map((src) => (
             <div
               key={src.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
+              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -286,7 +295,7 @@ export function AdminSourcesTab() {
                   type="button"
                   disabled={syncingId === src.id}
                   onClick={() => handleSyncNow(src.id)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100 disabled:opacity-60 dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-300"
+                  className="inline-flex items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 transition-colors hover:bg-blue-100 disabled:opacity-60 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-300 dark:hover:bg-blue-950"
                 >
                   <Play className="h-3.5 w-3.5" />
                   {syncingId === src.id ? 'Syncing…' : 'Sync'}
@@ -304,7 +313,7 @@ export function AdminSourcesTab() {
                   type="button"
                   onClick={() => openModal(src)}
                   aria-label={`Edit ${src.name}`}
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-teal-700 dark:hover:bg-slate-800"
+                  className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950/40 dark:hover:text-blue-400"
                 >
                   <Pencil className="h-4 w-4" />
                 </button>
@@ -329,59 +338,76 @@ export function AdminSourcesTab() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="source-modal-title"
         >
           <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              <h3
+                id="source-modal-title"
+                className="font-display text-lg font-bold text-slate-900 dark:text-white"
+              >
                 {editingSource ? 'Edit Source Feed' : 'Add Opportunity Source'}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400"
+                aria-label="Close modal"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <form onSubmit={handleSave} className="mt-4 space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <label
+                  htmlFor="admin-source-name"
+                  className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                >
                   Source Name *
                 </label>
                 <input
+                  id="admin-source-name"
                   type="text"
                   required
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="ASEAN Scholarships Feed"
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <label
+                  htmlFor="admin-source-url"
+                  className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                >
                   Feed URL *
                 </label>
                 <input
+                  id="admin-source-url"
                   type="url"
                   required
                   value={form.url}
                   onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
                   placeholder="https://example.org/opportunities.json"
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-source-type"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Type
                   </label>
                   <select
+                    id="admin-source-type"
                     value={form.source_type}
                     onChange={(e) => setForm((f) => ({ ...f, source_type: e.target.value }))}
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   >
                     <option value="json">JSON</option>
                     <option value="rss">RSS</option>
@@ -390,15 +416,19 @@ export function AdminSourcesTab() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-source-category"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Default Category
                   </label>
                   <select
+                    id="admin-source-category"
                     value={form.default_category_id}
                     onChange={(e) =>
                       setForm((f) => ({ ...f, default_category_id: e.target.value }))
                     }
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   >
                     <option value="">None</option>
                     {categories.map((c) => (
@@ -410,15 +440,19 @@ export function AdminSourcesTab() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-source-org"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Default Org
                   </label>
                   <select
+                    id="admin-source-org"
                     value={form.default_organization_id}
                     onChange={(e) =>
                       setForm((f) => ({ ...f, default_organization_id: e.target.value }))
                     }
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   >
                     <option value="">None</option>
                     {organizations.map((o) => (
@@ -435,7 +469,7 @@ export function AdminSourcesTab() {
                   type="checkbox"
                   checked={form.is_active}
                   onChange={(e) => setForm((f) => ({ ...f, is_active: e.target.checked }))}
-                  className="h-4 w-4 accent-teal-700"
+                  className="h-4 w-4 accent-blue-700 dark:accent-blue-500"
                 />
                 Source is active for automated sync
               </label>
@@ -444,14 +478,14 @@ export function AdminSourcesTab() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium dark:border-slate-700"
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white dark:bg-teal-600"
+                  className="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   {saving ? 'Saving…' : 'Save Source'}
                 </button>

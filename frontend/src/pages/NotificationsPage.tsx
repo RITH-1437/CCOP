@@ -21,7 +21,7 @@ function NotificationIcon({ type }: { type: NotificationType }) {
   switch (type) {
     case 'opportunity':
       return (
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
           <Sparkles className="h-5 w-5" aria-hidden="true" />
         </div>
       );
@@ -33,7 +33,7 @@ function NotificationIcon({ type }: { type: NotificationType }) {
       );
     case 'application':
       return (
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
           <Briefcase className="h-5 w-5" aria-hidden="true" />
         </div>
       );
@@ -132,9 +132,9 @@ export function NotificationsPage() {
           type="button"
           disabled={markingAll}
           onClick={handleMarkAllRead}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          <CheckCheck className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+          <CheckCheck className="h-4 w-4 text-blue-600 dark:text-blue-400" />
           {markingAll ? 'Updating…' : 'Mark all as read'}
         </button>
       </div>
@@ -151,8 +151,8 @@ export function NotificationsPage() {
             }}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition-colors ${
               filter === tab
-                ? 'bg-teal-700 text-white dark:bg-teal-600'
-                : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800'
+                ? 'bg-blue-700 text-white shadow-xs dark:bg-blue-600'
+                : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800 dark:hover:bg-slate-800'
             }`}
           >
             {tab === 'all' ? 'All Notifications' : 'Unread Only'}
@@ -184,10 +184,10 @@ export function NotificationsPage() {
             {notifications.map((notif) => (
               <div
                 key={notif.id}
-                className={`flex flex-col justify-between gap-4 rounded-2xl border p-5 transition-colors sm:flex-row sm:items-center ${
+                className={`flex flex-col justify-between gap-4 rounded-2xl border p-5 shadow-xs transition-colors sm:flex-row sm:items-center ${
                   notif.is_read
                     ? 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
-                    : 'border-teal-200 bg-teal-50/40 dark:border-teal-800/60 dark:bg-teal-950/20'
+                    : 'border-blue-200 bg-blue-50/50 dark:border-blue-800/70 dark:bg-blue-950/25'
                 }`}
               >
                 <div className="flex items-start gap-4">
@@ -198,7 +198,7 @@ export function NotificationsPage() {
                         {notif.title}
                       </h2>
                       {!notif.is_read ? (
-                        <span className="h-2 w-2 rounded-full bg-teal-600" aria-label="Unread" />
+                        <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400" aria-label="Unread" />
                       ) : null}
                     </div>
                     <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
@@ -211,7 +211,7 @@ export function NotificationsPage() {
                           <Link
                             to={notif.action_url}
                             onClick={() => handleMarkRead(notif)}
-                            className="font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                            className="font-semibold text-blue-700 hover:underline dark:text-blue-400"
                           >
                             View details →
                           </Link>
@@ -221,7 +221,7 @@ export function NotificationsPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => handleMarkRead(notif)}
-                            className="font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                            className="font-semibold text-blue-700 hover:underline dark:text-blue-400"
                           >
                             Open link →
                           </a>
@@ -235,9 +235,9 @@ export function NotificationsPage() {
                   <button
                     type="button"
                     onClick={() => handleMarkRead(notif)}
-                    className="inline-flex shrink-0 items-center gap-1.5 self-end rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:self-center dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="inline-flex shrink-0 items-center gap-1.5 self-end rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:self-center dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                   >
-                    <Check className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                    <Check className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                     Mark read
                   </button>
                 ) : null}

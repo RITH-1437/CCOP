@@ -91,6 +91,15 @@ export function AdminOpportunitiesTab() {
     loadOpportunities();
   }, [loadOpportunities]);
 
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !saving) setModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalOpen, saving]);
+
   const openCreateModal = () => {
     setEditingOpp(null);
     setForm({
@@ -186,7 +195,7 @@ export function AdminOpportunitiesTab() {
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="flex flex-1 flex-wrap items-center gap-2.5">
           <div className="relative flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
             <input
               type="search"
               value={search}
@@ -194,8 +203,9 @@ export function AdminOpportunitiesTab() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
+              aria-label="Search opportunities"
               placeholder="Search opportunities…"
-              className="h-10 w-full rounded-xl border border-slate-200 bg-white pr-3 pl-9 text-sm text-slate-900 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-white pr-3 pl-9 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:border-blue-500"
             />
           </div>
 
@@ -206,7 +216,7 @@ export function AdminOpportunitiesTab() {
               setStatusFilter(e.target.value as OpportunityStatus | '');
               setPage(1);
             }}
-            className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500"
           >
             <option value="">All Statuses</option>
             {OPPORTUNITY_STATUSES.map((s) => (
@@ -220,7 +230,7 @@ export function AdminOpportunitiesTab() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
         >
           <Plus className="h-4 w-4" />
           New Opportunity
@@ -228,7 +238,7 @@ export function AdminOpportunitiesTab() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
@@ -310,7 +320,7 @@ export function AdminOpportunitiesTab() {
                           type="button"
                           onClick={() => openEditModal(opp)}
                           aria-label={`Edit ${opp.title}`}
-                          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-teal-700 dark:hover:bg-slate-800"
+                          className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950/40 dark:hover:text-blue-400"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -345,45 +355,58 @@ export function AdminOpportunitiesTab() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="opp-modal-title"
         >
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
-              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              <h2
+                id="opp-modal-title"
+                className="font-display text-lg font-bold text-slate-900 dark:text-white"
+              >
                 {editingOpp ? 'Edit Opportunity' : 'Create New Opportunity'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                aria-label="Close modal"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <form onSubmit={handleSave} className="mt-4 space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <label
+                  htmlFor="admin-opp-title"
+                  className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                >
                   Title *
                 </label>
                 <input
+                  id="admin-opp-title"
                   type="text"
                   required
                   value={form.title}
                   onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-opp-category"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Category *
                   </label>
                   <select
+                    id="admin-opp-category"
                     required
                     value={form.category_id}
                     onChange={(e) => setForm((f) => ({ ...f, category_id: e.target.value }))}
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   >
                     <option value="">Select category…</option>
                     {categories.map((c) => (
@@ -395,14 +418,18 @@ export function AdminOpportunitiesTab() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-opp-org"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Organization *
                   </label>
                   <select
+                    id="admin-opp-org"
                     required
                     value={form.organization_id}
                     onChange={(e) => setForm((f) => ({ ...f, organization_id: e.target.value }))}
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   >
                     <option value="">Select organization…</option>
                     {organizations.map((o) => (
@@ -416,40 +443,52 @@ export function AdminOpportunitiesTab() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-opp-location"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Location
                   </label>
                   <input
+                    id="admin-opp-location"
                     type="text"
                     value={form.location}
                     onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))}
                     placeholder="Phnom Penh"
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-opp-deadline"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Deadline
                   </label>
                   <input
+                    id="admin-opp-deadline"
                     type="date"
                     value={form.deadline}
                     onChange={(e) => setForm((f) => ({ ...f, deadline: e.target.value }))}
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-opp-status"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Status
                   </label>
                   <select
+                    id="admin-opp-status"
                     value={form.status}
                     onChange={(e) =>
                       setForm((f) => ({ ...f, status: e.target.value as OpportunityStatus }))
                     }
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   >
                     {OPPORTUNITY_STATUSES.map((s) => (
                       <option key={s} value={s}>
@@ -461,51 +500,67 @@ export function AdminOpportunitiesTab() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <label
+                  htmlFor="admin-opp-url"
+                  className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                >
                   Official Source URL
                 </label>
                 <input
+                  id="admin-opp-url"
                   type="url"
                   value={form.source_url}
                   onChange={(e) => setForm((f) => ({ ...f, source_url: e.target.value }))}
                   placeholder="https://example.org/apply"
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <label
+                  htmlFor="admin-opp-description"
+                  className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                >
                   Description
                 </label>
                 <textarea
+                  id="admin-opp-description"
                   rows={3}
                   value={form.description}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-opp-requirements"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Requirements (one per line)
                   </label>
                   <textarea
+                    id="admin-opp-requirements"
                     rows={3}
                     value={form.requirements}
                     onChange={(e) => setForm((f) => ({ ...f, requirements: e.target.value }))}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label
+                    htmlFor="admin-opp-benefits"
+                    className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
                     Benefits (one per line)
                   </label>
                   <textarea
+                    id="admin-opp-benefits"
                     rows={3}
                     value={form.benefits}
                     onChange={(e) => setForm((f) => ({ ...f, benefits: e.target.value }))}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -515,7 +570,7 @@ export function AdminOpportunitiesTab() {
                   type="checkbox"
                   checked={form.is_featured}
                   onChange={(e) => setForm((f) => ({ ...f, is_featured: e.target.checked }))}
-                  className="h-4 w-4 accent-teal-700"
+                  className="h-4 w-4 accent-blue-700 dark:accent-blue-500"
                 />
                 Feature this opportunity on the homepage
               </label>
@@ -524,14 +579,14 @@ export function AdminOpportunitiesTab() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200"
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-teal-700 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60 dark:bg-teal-600"
+                  className="rounded-xl bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   {saving ? 'Saving…' : editingOpp ? 'Save Changes' : 'Create Opportunity'}
                 </button>

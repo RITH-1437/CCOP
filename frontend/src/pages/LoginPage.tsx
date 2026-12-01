@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Compass, KeyRound, Lock, Mail, ShieldCheck, UserCheck } from 'lucide-react';
+import { GraduationCap, KeyRound, Lock, Mail, ShieldCheck, UserCheck } from 'lucide-react';
 import { ApiError } from '@/api/client';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
@@ -60,8 +60,8 @@ export function LoginPage() {
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
         <div className="text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700 text-white dark:bg-teal-600">
-            <Compass className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-indigo-700 text-white shadow-sm dark:from-blue-600 dark:to-indigo-600">
+            <GraduationCap className="h-6 w-6" aria-hidden="true" />
           </div>
           <h1 className="font-display mt-4 text-2xl font-bold text-slate-900 dark:text-white">
             Sign in to CCOP
@@ -72,8 +72,8 @@ export function LoginPage() {
         </div>
 
         {/* One-Click Evaluator / Demo Credential Fill */}
-        <div className="mt-6 rounded-xl border border-teal-200/70 bg-teal-50/70 p-3.5 dark:border-teal-800/50 dark:bg-teal-950/30">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300">
+        <div className="mt-6 rounded-xl border border-blue-200/80 bg-blue-50/70 p-3.5 dark:border-blue-800/50 dark:bg-blue-950/30">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-blue-800 dark:text-blue-300">
             <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
             Quick Evaluator Demo Credentials
           </p>
@@ -81,15 +81,15 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => fillDemo('student@ccop.edu.kh', 'Password123!')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-teal-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-teal-50 dark:border-teal-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-blue-50 dark:border-blue-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              <UserCheck className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+              <UserCheck className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
               Fill Student
             </button>
             <button
               type="button"
               onClick={() => fillDemo('admin@ccop.edu.kh', 'Password123!')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-teal-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-teal-50 dark:border-teal-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-blue-50 dark:border-blue-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
               Fill Admin
@@ -127,7 +127,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.edu.kh"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-4 pl-10 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-4 pl-10 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:bg-slate-900"
               />
             </div>
             {fieldErrors.email?.[0] ? (
@@ -157,7 +157,7 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-4 pl-10 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-4 pl-10 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:bg-slate-900"
               />
             </div>
             {fieldErrors.password?.[0] ? (
@@ -170,7 +170,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-2 h-11 w-full rounded-xl bg-teal-700 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-800 disabled:opacity-60 dark:bg-teal-600 dark:hover:bg-teal-500"
+            className="mt-2 h-11 w-full rounded-xl bg-blue-700 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             {submitting ? 'Signing in…' : 'Sign in'}
           </button>
@@ -180,7 +180,7 @@ export function LoginPage() {
           New to CCOP?{' '}
           <Link
             to="/register"
-            className="font-semibold text-teal-700 hover:underline dark:text-teal-400"
+            className="font-semibold text-blue-700 hover:underline dark:text-blue-400"
           >
             Create an account
           </Link>

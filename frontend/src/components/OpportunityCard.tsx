@@ -63,7 +63,7 @@ export function OpportunityCard({ opportunity, onBookmarkChange }: OpportunityCa
   };
 
   return (
-    <article className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700">
+    <article className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700">
       <div>
         {/* Header: Organization + Bookmark */}
         <div className="flex items-start justify-between gap-3">
@@ -97,7 +97,7 @@ export function OpportunityCard({ opportunity, onBookmarkChange }: OpportunityCa
             disabled={toggling}
             aria-label={bookmarked ? 'Remove from bookmarks' : 'Save to bookmarks'}
             aria-pressed={bookmarked}
-            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors sm:h-9 sm:w-9 ${
               bookmarked
                 ? 'border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-800/70 dark:bg-rose-950/50 dark:text-rose-400'
                 : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:text-rose-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-rose-400'
@@ -113,9 +113,9 @@ export function OpportunityCard({ opportunity, onBookmarkChange }: OpportunityCa
         {/* Title & Excerpt */}
         <Link
           to={`/opportunities/${opportunity.slug}`}
-          className="mt-4 block focus:outline-none"
+          className="mt-4 block rounded-lg focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
         >
-          <h3 className="font-display line-clamp-2 text-lg font-semibold leading-snug text-slate-900 transition-colors group-hover:text-teal-700 dark:text-slate-100 dark:group-hover:text-teal-400">
+          <h3 className="font-display line-clamp-2 text-lg font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">
             {opportunity.title}
           </h3>
         </Link>
@@ -131,8 +131,8 @@ export function OpportunityCard({ opportunity, onBookmarkChange }: OpportunityCa
       <div className="mt-5 space-y-3 border-t border-slate-100 pt-4 dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-2">
           {opportunity.category ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <CategoryIcon icon={opportunity.category.icon} className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
+              <CategoryIcon icon={opportunity.category.icon} className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
               {opportunity.category.name}
             </span>
           ) : null}
@@ -154,9 +154,12 @@ export function OpportunityCard({ opportunity, onBookmarkChange }: OpportunityCa
           </span>
           <Link
             to={`/opportunities/${opportunity.slug}`}
-            className="font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+            className="inline-flex items-center gap-1 font-semibold text-blue-700 transition-all group-hover:translate-x-0.5 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
           >
-            View details →
+            Explore
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+              →
+            </span>
           </Link>
         </div>
       </div>

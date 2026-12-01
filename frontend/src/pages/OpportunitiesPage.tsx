@@ -160,9 +160,11 @@ export function OpportunitiesPage() {
         <button
           type="button"
           onClick={() => setShowFiltersMobile((prev) => !prev)}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 sm:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          aria-expanded={showFiltersMobile}
+          aria-controls="mobile-filters-panel"
+          className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 sm:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
         >
-          <SlidersHorizontal className="h-4 w-4" />
+          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
           {showFiltersMobile ? 'Hide Filters' : 'Filters'}
         </button>
       </div>
@@ -182,7 +184,7 @@ export function OpportunitiesPage() {
               onChange={(e) => setSearchDraft(e.target.value)}
               placeholder="Search by title, skills, or keywords… (Press /)"
               aria-label="Search opportunities"
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pr-12 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-teal-500"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pr-12 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:bg-slate-900"
             />
             <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline dark:border-slate-600 dark:bg-slate-700">
               /
@@ -200,13 +202,13 @@ export function OpportunitiesPage() {
               onChange={(e) => setLocationDraft(e.target.value)}
               placeholder="Location (e.g. Phnom Penh)"
               aria-label="Filter by location"
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:bg-slate-900"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             <Filter className="h-4 w-4" aria-hidden="true" />
             Apply
@@ -218,9 +220,10 @@ export function OpportunitiesPage() {
           <button
             type="button"
             onClick={() => updateParam({ category: null })}
+            aria-pressed={!categoryParam}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               !categoryParam
-                ? 'bg-teal-700 text-white dark:bg-teal-600'
+                ? 'bg-blue-700 text-white shadow-xs dark:bg-blue-600'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
             }`}
           >
@@ -233,9 +236,10 @@ export function OpportunitiesPage() {
               onClick={() =>
                 updateParam({ category: categoryParam === cat.slug ? null : cat.slug })
               }
+              aria-pressed={categoryParam === cat.slug}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 categoryParam === cat.slug
-                  ? 'bg-teal-700 text-white dark:bg-teal-600'
+                  ? 'bg-blue-700 text-white shadow-xs dark:bg-blue-600'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
               }`}
             >
@@ -246,6 +250,7 @@ export function OpportunitiesPage() {
 
         {/* Selectors */}
         <div
+          id="mobile-filters-panel"
           className={`mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3 dark:border-slate-800 ${
             showFiltersMobile ? 'grid' : 'hidden sm:grid'
           }`}
@@ -261,7 +266,7 @@ export function OpportunitiesPage() {
               id="org-filter"
               value={orgParam}
               onChange={(e) => updateParam({ organization_id: e.target.value || null })}
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:bg-slate-900"
             >
               <option value="">All Organizations</option>
               {organizations.map((org) => (
@@ -283,7 +288,7 @@ export function OpportunitiesPage() {
               id="deadline-filter"
               value={deadlineParam}
               onChange={(e) => updateParam({ deadline_window: e.target.value || null })}
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:bg-slate-900"
             >
               {DEADLINE_WINDOWS.map((opt) => (
                 <option key={opt.value || 'all'} value={opt.value}>
@@ -304,7 +309,7 @@ export function OpportunitiesPage() {
               id="sort-filter"
               value={sortParam}
               onChange={(e) => updateParam({ sort: e.target.value })}
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:bg-slate-900"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -325,7 +330,7 @@ export function OpportunitiesPage() {
               <button
                 type="button"
                 onClick={() => updateParam({ q: null })}
-                className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
               >
                 Query: “{qParam}”
                 <X className="h-3 w-3" />
@@ -335,7 +340,7 @@ export function OpportunitiesPage() {
               <button
                 type="button"
                 onClick={() => updateParam({ category: null })}
-                className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
               >
                 Category: {activeCategoryName}
                 <X className="h-3 w-3" />
@@ -345,7 +350,7 @@ export function OpportunitiesPage() {
               <button
                 type="button"
                 onClick={() => updateParam({ organization_id: null })}
-                className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
               >
                 Org: {activeOrgName}
                 <X className="h-3 w-3" />
@@ -355,7 +360,7 @@ export function OpportunitiesPage() {
               <button
                 type="button"
                 onClick={() => updateParam({ location: null })}
-                className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
               >
                 Location: {locationParam}
                 <X className="h-3 w-3" />
@@ -385,7 +390,7 @@ export function OpportunitiesPage() {
 
       {/* Results Header */}
       <div className="mt-6 flex items-center justify-between text-sm text-slate-600 dark:text-slate-400">
-        <p>
+        <p aria-live="polite">
           {loading
             ? 'Loading opportunities…'
             : `Showing ${opportunities.length} of ${pagination.total.toLocaleString()} opportunities`}
@@ -409,7 +414,7 @@ export function OpportunitiesPage() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   <RotateCcw className="h-4 w-4" />
                   Reset filters
@@ -431,7 +436,8 @@ export function OpportunitiesPage() {
               total={pagination.total}
               onPageChange={(nextPage) => {
                 updateParam({ page: String(nextPage) }, false);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
               }}
             />
           </div>

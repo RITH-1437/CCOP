@@ -34,7 +34,7 @@ export function AdminPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end dark:border-slate-800">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-teal-700 uppercase dark:text-teal-400">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-400">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Administration
           </span>
@@ -65,8 +65,8 @@ export function AdminPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
                 isActive
-                  ? 'bg-teal-700 text-white shadow-xs dark:bg-teal-600'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                  ? 'bg-blue-700 text-white shadow-xs dark:bg-blue-600'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-200 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />

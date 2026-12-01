@@ -65,7 +65,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="pointer-events-none fixed right-4 bottom-4 z-50 flex w-full max-w-sm flex-col gap-2.5 sm:right-6 sm:bottom-6"
+        className="pointer-events-none fixed right-4 bottom-4 left-4 z-50 flex flex-col gap-2.5 sm:right-6 sm:bottom-6 sm:left-auto sm:w-full sm:max-w-sm"
       >
         {toasts.map((toast) => {
           const styles =
@@ -87,7 +87,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               ? 'text-emerald-600 dark:text-emerald-400'
               : toast.variant === 'error'
                 ? 'text-rose-600 dark:text-rose-400'
-                : 'text-teal-600 dark:text-teal-400';
+                : 'text-blue-600 dark:text-blue-400';
 
           return (
             <div
@@ -107,10 +107,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                 aria-label="Dismiss notification"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           );

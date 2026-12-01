@@ -53,6 +53,15 @@ export function ApplicationsPage() {
     loadApplications();
   }, [loadApplications]);
 
+  useEffect(() => {
+    if (!editingNotesApp) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !savingNotes) setEditingNotesApp(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [editingNotesApp, savingNotes]);
+
   const handleStatusChange = async (app: Application, nextStatus: ApplicationStatus) => {
     const previous = app.status;
     setApplications((prev) =>
@@ -123,7 +132,7 @@ export function ApplicationsPage() {
         </div>
         <Link
           to="/opportunities"
-          className="inline-flex items-center self-start rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600"
+          className="inline-flex items-center self-start rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
         >
           Find Opportunities
         </Link>
@@ -137,10 +146,11 @@ export function ApplicationsPage() {
             setStatusFilter('');
             setPage(1);
           }}
+          aria-pressed={statusFilter === ''}
           className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
             statusFilter === ''
-              ? 'bg-teal-700 text-white dark:bg-teal-600'
-              : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800'
+              ? 'bg-blue-700 text-white shadow-xs dark:bg-blue-600'
+              : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800 dark:hover:bg-slate-800'
           }`}
         >
           All
@@ -153,10 +163,11 @@ export function ApplicationsPage() {
               setStatusFilter(status);
               setPage(1);
             }}
+            aria-pressed={statusFilter === status}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               statusFilter === status
-                ? 'bg-teal-700 text-white dark:bg-teal-600'
-                : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800'
+                ? 'bg-blue-700 text-white shadow-xs dark:bg-blue-600'
+                : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800 dark:hover:bg-slate-800'
             }`}
           >
             {status}
@@ -183,7 +194,7 @@ export function ApplicationsPage() {
             action={
               <Link
                 to="/opportunities"
-                className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600"
+                className="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
               >
                 Explore Opportunities
               </Link>
@@ -197,7 +208,7 @@ export function ApplicationsPage() {
               return (
                 <div
                   key={app.id}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-blue-200 hover:shadow-sm sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-800/80"
                 >
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -215,7 +226,7 @@ export function ApplicationsPage() {
 
                     <Link
                       to={opp ? `/opportunities/${opp.slug}` : '#'}
-                      className="font-display block truncate text-base font-bold text-slate-900 hover:text-teal-700 dark:text-white dark:hover:text-teal-400"
+                      className="font-display block truncate text-base font-bold text-slate-900 transition-colors hover:text-blue-700 dark:text-white dark:hover:text-blue-400"
                     >
                       {opp?.title ?? `Opportunity #${app.opportunity_id}`}
                     </Link>
@@ -238,7 +249,7 @@ export function ApplicationsPage() {
                       aria-label={`Change status for ${opp?.title ?? 'application'}`}
                       value={app.status}
                       onChange={(e) => handleStatusChange(app, e.target.value as ApplicationStatus)}
-                      className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-500/25 focus:outline-none sm:h-9 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-blue-500"
                     >
                       {APPLICATION_STATUSES.map((status) => (
                         <option key={status} value={status}>
@@ -250,19 +261,19 @@ export function ApplicationsPage() {
                     <button
                       type="button"
                       onClick={() => openNotesEditor(app)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                      className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:h-9 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                     >
-                      <Pencil className="h-3.5 w-3.5" />
+                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                       Notes
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(app)}
-                      aria-label="Delete application"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-400 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
+                      aria-label={`Delete application for ${opp?.title ?? 'opportunity'}`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-400 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 sm:h-9 sm:w-9 dark:border-slate-700 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -315,8 +326,9 @@ export function ApplicationsPage() {
                 rows={5}
                 value={notesDraft}
                 onChange={(e) => setNotesDraft(e.target.value)}
+                aria-label="Personal application notes"
                 placeholder="Write interview prep notes, submission reference ID, or follow-up dates…"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500"
               />
 
               <div className="flex justify-end gap-2.5">
@@ -330,7 +342,7 @@ export function ApplicationsPage() {
                 <button
                   type="submit"
                   disabled={savingNotes}
-                  className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60 dark:bg-teal-600"
+                  className="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800 disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   {savingNotes ? 'Saving…' : 'Save Notes'}
                 </button>

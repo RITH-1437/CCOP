@@ -49,7 +49,7 @@ export function ConfirmModal({
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                 variant === 'danger'
                   ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400'
-                  : 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
+                  : 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
               }`}
             >
               <AlertTriangle className="h-5 w-5" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function ConfirmModal({
             className={`rounded-xl px-4 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-60 ${
               variant === 'danger'
                 ? 'bg-rose-600 hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500'
-                : 'bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500'
+                : 'bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500'
             }`}
           >
             {loading ? 'Processing…' : confirmLabel}

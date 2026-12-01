@@ -6,6 +6,7 @@ import {
   Briefcase,
   ChevronDown,
   Compass,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -49,8 +50,19 @@ export function Navbar() {
         setNotifMenuOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setUserMenuOpen(false);
+        setNotifMenuOpen(false);
+        setMobileOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleOpenNotifs = async () => {
@@ -105,8 +117,8 @@ export function Navbar() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+        ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+        : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white'
     }`;
 
   return (
@@ -116,18 +128,18 @@ export function Navbar() {
         <div className="flex items-center gap-6">
           <Link
             to="/"
-            className="flex items-center gap-2.5 text-slate-900 dark:text-white"
+            className="group flex items-center gap-2.5 text-slate-900 dark:text-white"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white shadow-xs dark:bg-teal-600">
-              <Compass className="h-5 w-5" aria-hidden="true" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-indigo-700 text-white shadow-xs transition-transform group-hover:scale-105 dark:from-blue-600 dark:to-indigo-600">
+              <GraduationCap className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="leading-tight">
               <span className="font-display block text-base font-extrabold tracking-tight">
                 CCOP
               </span>
               <span className="hidden text-[11px] font-medium text-slate-500 sm:block dark:text-slate-400">
-                Cambodia Career Hub
+                Education &amp; Career Hub
               </span>
             </div>
           </Link>
@@ -171,9 +183,9 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:h-9 sm:w-9 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </button>
 
           {isAuthenticated && user ? (
@@ -185,9 +197,10 @@ export function Navbar() {
                   onClick={handleOpenNotifs}
                   aria-label="Notifications"
                   aria-expanded={notifMenuOpen}
-                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                  aria-haspopup="true"
+                  className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:h-9 sm:w-9 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
-                  <Bell className="h-4 w-4" />
+                  <Bell className="h-4 w-4" aria-hidden="true" />
                   {unreadCount > 0 ? (
                     <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white">
                       {unreadCount > 99 ? '99+' : unreadCount}
@@ -196,7 +209,7 @@ export function Navbar() {
                 </button>
 
                 {notifMenuOpen ? (
-                  <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+                  <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
                     <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                       <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                         Notifications
@@ -204,7 +217,7 @@ export function Navbar() {
                       <Link
                         to="/notifications"
                         onClick={() => setNotifMenuOpen(false)}
-                        className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                        className="text-xs font-semibold text-blue-700 hover:underline dark:text-blue-400"
                       >
                         View all
                       </Link>
@@ -223,7 +236,7 @@ export function Navbar() {
                             type="button"
                             onClick={() => handleMarkSingleRead(notif)}
                             className={`flex w-full flex-col items-start gap-1 px-4 py-3 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/70 ${
-                              !notif.is_read ? 'bg-teal-50/40 dark:bg-teal-950/20' : ''
+                              !notif.is_read ? 'bg-blue-50/50 dark:bg-blue-950/25' : ''
                             }`}
                           >
                             <div className="flex w-full items-center justify-between gap-2">
@@ -231,7 +244,7 @@ export function Navbar() {
                                 {notif.title}
                               </span>
                               {!notif.is_read ? (
-                                <span className="h-2 w-2 shrink-0 rounded-full bg-teal-600" />
+                                <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600 dark:bg-blue-400" />
                               ) : null}
                             </div>
                             <p className="line-clamp-2 text-xs text-slate-600 dark:text-slate-400">
@@ -256,6 +269,8 @@ export function Navbar() {
                     setUserMenuOpen((prev) => !prev);
                     setNotifMenuOpen(false);
                   }}
+                  aria-label="Account menu"
+                  aria-haspopup="menu"
                   aria-expanded={userMenuOpen}
                   className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1 pr-2.5 pl-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
@@ -266,12 +281,12 @@ export function Navbar() {
                       className="h-7 w-7 rounded-lg object-cover"
                     />
                   ) : (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-700 text-xs font-bold text-white dark:bg-teal-600">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-indigo-700 text-xs font-bold text-white dark:from-blue-600 dark:to-indigo-600">
                       {getInitials(user.full_name)}
                     </span>
                   )}
                   <span className="max-w-28 truncate">{user.full_name}</span>
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                 </button>
 
                 {userMenuOpen ? (
@@ -299,7 +314,7 @@ export function Navbar() {
                           onClick={() => setUserMenuOpen(false)}
                           className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
-                          <ShieldCheck className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                          <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                           Admin Center
                         </Link>
                       ) : null}
@@ -326,7 +341,7 @@ export function Navbar() {
               </Link>
               <Link
                 to="/register"
-                className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+                className="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
               >
                 Register
               </Link>
@@ -339,17 +354,21 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 md:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+            aria-controls="mobile-primary-nav"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 md:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Slide-Down Menu */}
       {mobileOpen ? (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-slate-950">
-          <nav className="flex flex-col gap-1">
+        <div
+          id="mobile-primary-nav"
+          className="border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-slate-950"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             <NavLink
               to="/opportunities"
               className={navLinkClass}
@@ -432,7 +451,7 @@ export function Navbar() {
                 <Link
                   to="/register"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl bg-teal-700 px-3 py-2 text-center text-sm font-semibold text-white dark:bg-teal-600"
+                  className="rounded-xl bg-blue-700 px-3 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   Register
                 </Link>

@@ -59,34 +59,40 @@ export function DashboardPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Welcome Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900">
-        <div>
-          <span className="text-xs font-semibold tracking-wide text-teal-700 uppercase dark:text-teal-400">
-            Personal Command Center
-          </span>
-          <h1 className="font-display mt-1 text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-            Welcome back, {user?.full_name}
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Track upcoming deadlines, saved opportunities, and personalized career matches.
-          </p>
-        </div>
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-700 to-indigo-700 p-6 text-white shadow-sm sm:p-7 dark:from-blue-800 dark:via-blue-800 dark:to-indigo-900">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-white/10 blur-2xl"
+        />
+        <div className="relative flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+          <div>
+            <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-blue-50 uppercase ring-1 ring-white/20">
+              Personal Command Center
+            </span>
+            <h1 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
+              Welcome back, {user?.full_name}
+            </h1>
+            <p className="mt-1 text-sm text-blue-100">
+              Track upcoming deadlines, saved opportunities, and personalized career matches.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            to="/profile"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          >
-            <UserCheck className="h-4 w-4 text-teal-600 dark:text-teal-400" />
-            Profile & Interests
-          </Link>
-          <Link
-            to="/opportunities"
-            className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
-          >
-            Explore Opportunities
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/profile"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+            >
+              <UserCheck className="h-4 w-4 text-blue-100" />
+              Profile & Interests
+            </Link>
+            <Link
+              to="/opportunities"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-blue-800 shadow-xs transition-colors hover:bg-blue-50"
+            >
+              Explore Opportunities
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -94,7 +100,7 @@ export function DashboardPage() {
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <Link
           to="/bookmarks"
-          className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-teal-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700"
+          className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
         >
           <div>
             <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
@@ -104,14 +110,14 @@ export function DashboardPage() {
               {stats?.bookmarks_count ?? bookmarks.length}
             </p>
           </div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700 transition-transform group-hover:scale-105 dark:bg-indigo-950/60 dark:text-indigo-300">
             <BookmarkIcon className="h-6 w-6" />
           </div>
         </Link>
 
         <Link
           to="/applications"
-          className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-teal-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700"
+          className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
         >
           <div>
             <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
@@ -121,14 +127,14 @@ export function DashboardPage() {
               {stats?.applications_count ?? applications.length}
             </p>
           </div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition-transform group-hover:scale-105 dark:bg-blue-950/60 dark:text-blue-300">
             <Briefcase className="h-6 w-6" />
           </div>
         </Link>
 
         <Link
           to="/notifications"
-          className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-teal-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700"
+          className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
         >
           <div>
             <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
@@ -138,7 +144,7 @@ export function DashboardPage() {
               {stats?.unread_notifications_count ?? 0}
             </p>
           </div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 transition-transform group-hover:scale-105 dark:bg-amber-950/50 dark:text-amber-400">
             <Bell className="h-6 w-6" />
           </div>
         </Link>
@@ -148,7 +154,7 @@ export function DashboardPage() {
       <section className="mt-10">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-teal-700 uppercase dark:text-teal-400">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-400">
               <Sparkles className="h-3.5 w-3.5" />
               Based on your interests
             </span>
@@ -158,7 +164,7 @@ export function DashboardPage() {
           </div>
           <Link
             to="/profile"
-            className="text-sm font-semibold text-teal-700 hover:underline dark:text-teal-400"
+            className="text-sm font-semibold text-blue-700 hover:underline dark:text-blue-400"
           >
             Update Interests →
           </Link>
@@ -177,7 +183,7 @@ export function DashboardPage() {
                 action={
                   <Link
                     to="/profile"
-                    className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600"
+                    className="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
                   >
                     Configure Interests
                   </Link>
@@ -191,7 +197,7 @@ export function DashboardPage() {
       {/* Two-column Bottom Section: Upcoming Deadlines + Recent Bookmarks & Applications */}
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         {/* Upcoming Deadlines */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
               <Calendar className="h-5 w-5 text-amber-600 dark:text-amber-400" />
@@ -199,7 +205,7 @@ export function DashboardPage() {
             </h2>
             <Link
               to="/opportunities?deadline_window=14&sort=deadline"
-              className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+              className="text-xs font-semibold text-blue-700 hover:underline dark:text-blue-400"
             >
               See all
             </Link>
@@ -219,7 +225,7 @@ export function DashboardPage() {
                   <Link
                     key={opp.id}
                     to={`/opportunities/${opp.slug}`}
-                    className="flex items-center justify-between gap-3 py-3 transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                    className="-mx-2 flex items-center justify-between gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -239,14 +245,14 @@ export function DashboardPage() {
 
         {/* Recent Applications & Bookmarks */}
         <section className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
                 Recent Applications
               </h2>
               <Link
                 to="/applications"
-                className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                className="text-xs font-semibold text-blue-700 hover:underline dark:text-blue-400"
               >
                 Manage all
               </Link>
@@ -266,7 +272,7 @@ export function DashboardPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/opportunities/${app.opportunity?.slug ?? ''}`}
-                        className="truncate text-sm font-semibold text-slate-900 hover:text-teal-700 dark:text-slate-100 dark:hover:text-teal-400"
+                        className="truncate text-sm font-semibold text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-400"
                       >
                         {app.opportunity?.title ?? `Opportunity #${app.opportunity_id}`}
                       </Link>
@@ -281,14 +287,14 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
                 Recent Bookmarks
               </h2>
               <Link
                 to="/bookmarks"
-                className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                className="text-xs font-semibold text-blue-700 hover:underline dark:text-blue-400"
               >
                 View saved
               </Link>
@@ -314,7 +320,7 @@ export function DashboardPage() {
                         {bm.opportunity?.organization?.name}
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-teal-700 dark:text-teal-400">
+                    <span className="text-xs font-semibold text-blue-700 dark:text-blue-400">
                       Open →
                     </span>
                   </Link>
