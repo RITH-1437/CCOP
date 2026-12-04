@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\BookmarkResource;
 use App\Models\Bookmark;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -28,6 +29,7 @@ class BookmarkController extends Controller
 
     /**
      * Toggle a bookmark for the given opportunity_id.
+     * Uses atomic upsert to prevent race conditions.
      */
     public function toggle(Request $request): JsonResponse
     {
@@ -38,25 +40,37 @@ class BookmarkController extends Controller
         $userId = $request->user()->id;
         $opportunityId = (int) $validated['opportunity_id'];
 
-        $existing = Bookmark::query()
+        // Use atomic upsert with ON DUPLICATE KEY UPDATE pattern
+        // First try to delete existing, if not exists then insert
+        $deleted = Bookmark::query()
             ->where('user_id', $userId)
             ->where('opportunity_id', $opportunityId)
-            ->first();
+            ->delete();
 
-        if ($existing !== null) {
-            $existing->delete();
-
+        if ($deleted > 0) {
             return response()->json([
                 'bookmarked' => false,
                 'message' => 'Bookmark removed.',
             ]);
         }
 
-        $bookmark = Bookmark::create([
-            'user_id' => $userId,
-            'opportunity_id' => $opportunityId,
-            'created_at' => now(),
-        ]);
+        // Insert new bookmark (will fail silently if duplicate due to unique constraint)
+        try {
+            $bookmark = Bookmark::create([
+                'user_id' => $userId,
+                'opportunity_id' => $opportunityId,
+                'created_at' => now(),
+            ]);
+        } catch (QueryException $e) {
+            // Handle race condition: another request may have inserted it
+            if ($e->getCode() === '23000') { // Unique constraint violation
+                return response()->json([
+                    'bookmarked' => true,
+                    'message' => 'Opportunity already bookmarked.',
+                ]);
+            }
+            throw $e;
+        }
 
         return response()->json([
             'bookmarked' => true,

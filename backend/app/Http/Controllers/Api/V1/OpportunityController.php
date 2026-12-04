@@ -66,11 +66,20 @@ class OpportunityController extends Controller
      */
     public function show(Request $request, string $slug): OpportunityResource
     {
-        $opportunity = Opportunity::query()
+        $query = Opportunity::query()
             ->where('slug', $slug)
             ->with(['category', 'organization'])
-            ->withCount(['bookmarks', 'applications'])
-            ->firstOrFail();
+            ->withCount(['bookmarks', 'applications']);
+
+        if ($sanctumUser = $request->user('sanctum')) {
+            $query->withExists([
+                'bookmarks as is_bookmarked' => fn ($q) => $q->where('user_id', $sanctumUser->id),
+            ])->with([
+                'applications' => fn ($q) => $q->where('user_id', $sanctumUser->id),
+            ]);
+        }
+
+        $opportunity = $query->firstOrFail();
 
         if ($opportunity->status !== Opportunity::STATUS_PUBLISHED && ! $request->user('sanctum')?->isAdmin()) {
             abort(Response::HTTP_NOT_FOUND, 'Opportunity not found.');

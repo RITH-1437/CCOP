@@ -2,11 +2,12 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Opportunity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Opportunity
+ * @mixin Opportunity
  */
 class OpportunityResource extends JsonResource
 {
@@ -22,11 +23,13 @@ class OpportunityResource extends JsonResource
         $userApplication = null;
 
         if ($sanctumUser !== null) {
+            // Check for precomputed attribute (set by RecommendationService) or withExists (from index/show)
             if (array_key_exists('is_bookmarked', $this->resource->getAttributes())) {
                 $isBookmarked = (bool) $this->is_bookmarked;
             } elseif ($this->relationLoaded('bookmarks')) {
                 $isBookmarked = $this->bookmarks->contains('user_id', $sanctumUser->id);
             } else {
+                // Avoid N+1 by checking if we have the is_bookmarked from withExists
                 $isBookmarked = $this->bookmarks()->where('user_id', $sanctumUser->id)->exists();
             }
 
