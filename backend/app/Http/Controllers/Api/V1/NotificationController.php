@@ -24,7 +24,7 @@ class NotificationController extends Controller
         $notifications = $user->notifications()
             ->when($request->boolean('unread_only'), fn ($q) => $q->where('is_read', false))
             ->latest('created_at')
-            ->get();
+            ->paginate($this->perPage($request));
 
         return NotificationResource::collection($notifications)->additional([
             'meta' => [

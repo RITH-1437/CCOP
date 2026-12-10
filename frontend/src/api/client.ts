@@ -612,6 +612,23 @@ export const adminApi = {
     };
   },
 
+  async downloadAnalyticsCsv(): Promise<Blob> {
+    const token = getStoredToken();
+    const response = await fetch(`${API_BASE_URL}/admin/analytics/export`, {
+      headers: {
+        Accept: 'text/csv',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
+
+    if (!response.ok) {
+      const payload = await response.json().catch(() => null);
+      throw parseErrorPayload(payload, response.status);
+    }
+
+    return response.blob();
+  },
+
   async listOpportunities(
     params: OpportunityQueryParams = {}
   ): Promise<PaginatedResponse<Opportunity>> {

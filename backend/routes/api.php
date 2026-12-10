@@ -60,6 +60,7 @@ Route::prefix('v1')->group(function (): void {
         // Admin-only endpoints
         Route::prefix('admin')->middleware('admin')->group(function (): void {
             Route::get('analytics', [AnalyticsController::class, 'index']);
+            Route::get('analytics/export', [AnalyticsController::class, 'export']);
 
             Route::get('opportunities', [AdminOpportunityController::class, 'index']);
             Route::post('opportunities', [AdminOpportunityController::class, 'store']);

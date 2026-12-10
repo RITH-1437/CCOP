@@ -152,6 +152,27 @@ class AdminAndCollectorTest extends TestCase
             ->assertJsonPath('data.applications_by_status.Pending', 1);
     }
 
+    public function test_admin_can_export_analytics_as_csv(): void
+    {
+        $admin = User::factory()->admin()->create();
+        Opportunity::factory()->create([
+            'created_by' => $admin->id,
+            'status' => Opportunity::STATUS_PUBLISHED,
+        ]);
+
+        Sanctum::actingAs($admin);
+
+        $response = $this->get('/api/v1/admin/analytics/export');
+
+        $response->assertOk();
+        $response->assertHeader('content-type', 'text/csv; charset=UTF-8');
+
+        $csv = $response->streamedContent();
+        $this->assertStringContainsString('Section,Key,Value', $csv);
+        $this->assertStringContainsString('KPI,total_opportunities,1', $csv);
+        $this->assertStringContainsString('"Opportunities by status",Published,1', $csv);
+    }
+
     public function test_admin_opportunity_crud_and_notifications_on_publish(): void
     {
         Mail::fake();
@@ -315,6 +336,8 @@ class AdminAndCollectorTest extends TestCase
 
     public function test_collector_service_and_sync_endpoint_import_json_and_rss_and_deduplicate(): void
     {
+        Mail::fake();
+
         $admin = User::factory()->admin()->create();
         $category = Category::factory()->create();
         $organization = Organization::factory()->create(['location' => 'Phnom Penh']);
@@ -402,6 +425,12 @@ XML;
             'last_status' => 'success',
             'last_imported_count' => 1,
         ]);
+
+        // A collected published opportunity notifies users just like an admin-published one.
+        $this->assertSame(
+            1,
+            Notification::where('user_id', $admin->id)->where('type', 'opportunity')->count()
+        );
 
         // Re-syncing single source deduplicates existing items
         $resyncResponse = $this->postJson("/api/v1/admin/sources/{$rssSource->id}/sync");

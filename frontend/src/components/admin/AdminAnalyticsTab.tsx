@@ -7,6 +7,7 @@ import {
   Building2,
   CalendarClock,
   Compass,
+  Download,
   RefreshCw,
   Users,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ export function AdminAnalyticsTab() {
   const toast = useToast();
   const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
   const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
 
   const loadAnalytics = async () => {
@@ -32,6 +34,26 @@ export function AdminAnalyticsTab() {
       toast.error('Unable to load admin analytics.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const exportCsv = async () => {
+    setExporting(true);
+    try {
+      const blob = await adminApi.downloadAnalyticsCsv();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ccop-analytics-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      toast.success('Analytics report downloaded.');
+    } catch {
+      toast.error('Unable to export analytics.');
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -96,18 +118,29 @@ export function AdminAnalyticsTab() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
           Platform Analytics & Reports
         </h2>
-        <button
-          type="button"
-          onClick={loadAnalytics}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-        >
-          <RefreshCw className="h-3.5 w-3.5" />
-          Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={exportCsv}
+            disabled={exporting}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            <Download className="h-3.5 w-3.5" />
+            {exporting ? 'Exporting…' : 'Export CSV'}
+          </button>
+          <button
+            type="button"
+            onClick={loadAnalytics}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Refresh
+          </button>
+        </div>
       </div>
 
       {/* 4 KPI Cards */}

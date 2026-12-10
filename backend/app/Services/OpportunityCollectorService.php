@@ -19,6 +19,11 @@ use SimpleXMLElement;
 
 class OpportunityCollectorService
 {
+    public function __construct(
+        protected NotificationService $notificationService
+    ) {
+    }
+
     /**
      * Sync all active opportunity sources, or a specific source when $sourceId is provided.
      *
@@ -115,7 +120,7 @@ class OpportunityCollectorService
                     ? $normalized['status']
                     : Opportunity::STATUS_DRAFT;
 
-                Opportunity::create([
+                $opportunity = Opportunity::create([
                     'category_id' => $categoryId,
                     'organization_id' => $organizationId,
                     'created_by' => $creatorId,
@@ -131,6 +136,10 @@ class OpportunityCollectorService
                     'status' => $status,
                     'is_featured' => false,
                 ]);
+
+                if ($status === Opportunity::STATUS_PUBLISHED) {
+                    $this->notificationService->notifyNewOpportunity($opportunity);
+                }
 
                 $imported++;
             }

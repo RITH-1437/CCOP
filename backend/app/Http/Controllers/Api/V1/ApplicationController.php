@@ -31,7 +31,7 @@ class ApplicationController extends Controller
                 fn ($q) => $q->where('status', $status)
             )
             ->latest('applied_at')
-            ->get();
+            ->paginate($this->perPage($request));
 
         return ApplicationResource::collection($applications);
     }

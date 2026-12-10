@@ -114,6 +114,25 @@ class BookmarkApplicationNotificationTest extends TestCase
             ->assertOk()
             ->assertJsonCount(1, 'data');
 
+        // Additional applications are paginated instead of returned in one flat list
+        foreach (Opportunity::factory()->count(2)->create([
+            'status' => Opportunity::STATUS_PUBLISHED,
+        ]) as $extraOpportunity) {
+            Application::create([
+                'user_id' => $owner->id,
+                'opportunity_id' => $extraOpportunity->id,
+                'status' => Application::STATUS_PENDING,
+                'applied_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+        $this->getJson('/api/v1/applications?per_page=2')
+            ->assertOk()
+            ->assertJsonCount(2, 'data')
+            ->assertJsonPath('meta.per_page', 2)
+            ->assertJsonPath('meta.total', 3);
+
         // Owner can update their personal application tracker status and notes
         $this->putJson("/api/v1/applications/{$applicationId}", [
             'status' => Application::STATUS_REVIEWED,
@@ -187,6 +206,13 @@ class BookmarkApplicationNotificationTest extends TestCase
         $this->getJson('/api/v1/notifications')
             ->assertOk()
             ->assertJsonCount(2, 'data')
+            ->assertJsonPath('meta.unread_count', 2);
+
+        $this->getJson('/api/v1/notifications?per_page=1')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('meta.per_page', 1)
+            ->assertJsonPath('meta.total', 2)
             ->assertJsonPath('meta.unread_count', 2);
 
         // Cross-user policy check
