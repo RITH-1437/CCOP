@@ -16,6 +16,7 @@ import { OpportunitiesPage } from '@/pages/OpportunitiesPage';
 import { OpportunityDetailPage } from '@/pages/OpportunityDetailPage';
 import { ProfilePage } from '@/pages/ProfilePage';
 import { RegisterPage } from '@/pages/RegisterPage';
+import { SavedSearchesPage } from '@/pages/SavedSearchesPage';
 
 export function App() {
   return (
@@ -52,6 +53,14 @@ export function App() {
                   element={
                     <ProtectedRoute>
                       <ApplicationsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/saved-searches"
+                  element={
+                    <ProtectedRoute>
+                      <SavedSearchesPage />
                     </ProtectedRoute>
                   }
                 />

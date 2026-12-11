@@ -16,6 +16,8 @@ import type {
   PaginatedResponse,
   PlatformStats,
   RoleName,
+  SavedSearch,
+  SavedSearchFilters,
   SyncSummary,
   User,
 } from '@/types';
@@ -414,6 +416,55 @@ export const bookmarksApi = {
 
   async remove(opportunityId: number): Promise<void> {
     await request<void>(`/bookmarks/${opportunityId}`, { method: 'DELETE' });
+  },
+};
+
+export const savedSearchesApi = {
+  async list(): Promise<SavedSearch[]> {
+    const res = await request<SavedSearch[] | { data: SavedSearch[] }>('/saved-searches');
+    return unwrapData(res);
+  },
+
+  async create(payload: {
+    name: string;
+    filters: SavedSearchFilters;
+    notifications_enabled?: boolean;
+  }): Promise<SavedSearch> {
+    const res = await request<SavedSearch | { data: SavedSearch }>('/saved-searches', {
+      method: 'POST',
+      body: payload,
+    });
+    return unwrapData(res);
+  },
+
+  async update(
+    id: number,
+    payload: {
+      name?: string;
+      filters?: SavedSearchFilters;
+      notifications_enabled?: boolean;
+    }
+  ): Promise<SavedSearch> {
+    const res = await request<SavedSearch | { data: SavedSearch }>(`/saved-searches/${id}`, {
+      method: 'PATCH',
+      body: payload,
+    });
+    return unwrapData(res);
+  },
+
+  async toggleNotifications(id: number, enabled?: boolean): Promise<SavedSearch> {
+    const res = await request<SavedSearch | { data: SavedSearch }>(
+      `/saved-searches/${id}/notifications`,
+      {
+        method: 'PATCH',
+        body: enabled === undefined ? {} : { notifications_enabled: enabled },
+      }
+    );
+    return unwrapData(res);
+  },
+
+  async remove(id: number): Promise<void> {
+    await request<void>(`/saved-searches/${id}`, { method: 'DELETE' });
   },
 };
 

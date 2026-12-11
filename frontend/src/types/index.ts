@@ -118,6 +118,31 @@ export interface Bookmark {
   opportunity?: Opportunity;
 }
 
+export interface SavedSearchFilters {
+  q?: string;
+  category?: string;
+  category_id?: number | string;
+  organization_id?: number | string;
+  location?: string;
+  deadline_window?: '' | 'open' | '7' | '14' | '30';
+  deadline_within?: number | string;
+  open_only?: boolean;
+  featured?: boolean;
+  is_featured?: boolean;
+  sort?: 'latest' | 'deadline' | 'popular';
+}
+
+export interface SavedSearch {
+  id: number;
+  user_id: number;
+  name: string;
+  filters: SavedSearchFilters;
+  notifications_enabled: boolean;
+  last_notified_at: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
 export type ApplicationStatus =
   | 'Pending'
   | 'Reviewed'
@@ -136,7 +161,7 @@ export interface Application {
   opportunity?: Opportunity;
 }
 
-export type NotificationType = 'opportunity' | 'deadline' | 'application' | 'system';
+export type NotificationType = 'opportunity' | 'deadline' | 'application' | 'saved_search' | 'system';
 
 export interface Notification {
   id: number;

@@ -37,6 +37,12 @@ function NotificationIcon({ type }: { type: NotificationType }) {
           <Briefcase className="h-5 w-5" aria-hidden="true" />
         </div>
       );
+    case 'saved_search':
+      return (
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <Bell className="h-5 w-5" aria-hidden="true" />
+        </div>
+      );
     default:
       return (
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">

@@ -101,6 +101,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the user's saved opportunity searches.
+     */
+    public function savedSearches(): HasMany
+    {
+        return $this->hasMany(SavedSearch::class);
+    }
+
+    /**
      * Get the user's in-app notifications.
      */
     public function notifications(): HasMany

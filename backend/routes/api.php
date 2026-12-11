@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\OpportunityController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\RecommendationController;
+use App\Http\Controllers\Api\V1\SavedSearchController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -44,6 +45,13 @@ Route::prefix('v1')->group(function (): void {
         Route::get('bookmarks', [BookmarkController::class, 'index']);
         Route::post('bookmarks/toggle', [BookmarkController::class, 'toggle']);
         Route::delete('bookmarks/{opportunity}', [BookmarkController::class, 'destroy']);
+
+        Route::get('saved-searches', [SavedSearchController::class, 'index']);
+        Route::post('saved-searches', [SavedSearchController::class, 'store']);
+        Route::put('saved-searches/{savedSearch}', [SavedSearchController::class, 'update']);
+        Route::patch('saved-searches/{savedSearch}', [SavedSearchController::class, 'update']);
+        Route::delete('saved-searches/{savedSearch}', [SavedSearchController::class, 'destroy']);
+        Route::patch('saved-searches/{savedSearch}/notifications', [SavedSearchController::class, 'toggleNotifications']);
 
         Route::get('applications', [ApplicationController::class, 'index']);
         Route::post('applications', [ApplicationController::class, 'store']);

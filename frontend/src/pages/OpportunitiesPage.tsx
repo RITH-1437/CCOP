@@ -1,12 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Filter, MapPin, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import {
+  BellRing,
+  BookmarkPlus,
+  Filter,
+  MapPin,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
 import { opportunitiesApi, publicApi } from '@/api/client';
 import { EmptyState } from '@/components/EmptyState';
 import { OpportunityCard } from '@/components/OpportunityCard';
 import { Pagination } from '@/components/Pagination';
+import { SaveSearchModal } from '@/components/SaveSearchModal';
 import { SkeletonCard } from '@/components/SkeletonCard';
-import type { Category, Opportunity, OpportunityQueryParams, Organization } from '@/types';
+import { useAuth } from '@/context/AuthContext';
+import type {
+  Category,
+  Opportunity,
+  OpportunityQueryParams,
+  Organization,
+  SavedSearchFilters,
+} from '@/types';
 
 const DEADLINE_WINDOWS: Array<{ value: '' | 'open' | '7' | '14' | '30'; label: string }> = [
   { value: '', label: 'All deadlines' },
@@ -25,6 +42,7 @@ const SORT_OPTIONS: Array<{ value: 'latest' | 'deadline' | 'popular'; label: str
 export function OpportunitiesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const { isAuthenticated } = useAuth();
 
   const qParam = searchParams.get('q') ?? '';
   const categoryParam = searchParams.get('category') ?? '';
@@ -42,6 +60,7 @@ export function OpportunitiesPage() {
   const [pagination, setPagination] = useState({ current_page: 1, last_page: 1, total: 0 });
   const [loading, setLoading] = useState(true);
   const [showFiltersMobile, setShowFiltersMobile] = useState(false);
+  const [saveModalOpen, setSaveModalOpen] = useState(false);
 
   useEffect(() => {
     setSearchDraft(qParam);
@@ -144,6 +163,42 @@ export function OpportunitiesPage() {
     qParam || categoryParam || orgParam || locationParam || deadlineParam || sortParam !== 'latest'
   );
 
+  const savedFilters: SavedSearchFilters = {
+    q: qParam || undefined,
+    category: categoryParam || undefined,
+    organization_id: orgParam || undefined,
+    location: locationParam || undefined,
+    deadline_window: deadlineParam || undefined,
+    sort: sortParam !== 'latest' ? sortParam : undefined,
+  };
+
+  const filterSummary = [
+    qParam ? `Search: “${qParam}”` : null,
+    categoryParam ? `Category: ${activeCategoryName}` : null,
+    orgParam ? `Organization: ${activeOrgName}` : null,
+    locationParam ? `Location: ${locationParam}` : null,
+    deadlineParam
+      ? DEADLINE_WINDOWS.find((option) => option.value === deadlineParam)?.label ?? null
+      : null,
+    sortParam !== 'latest'
+      ? `Sort: ${SORT_OPTIONS.find((option) => option.value === sortParam)?.label ?? sortParam}`
+      : null,
+  ].filter((item): item is string => Boolean(item));
+
+  const suggestedSearchName = (
+    [
+      qParam ? `“${qParam}”` : null,
+      categoryParam ? activeCategoryName : null,
+      orgParam ? activeOrgName : null,
+      locationParam,
+      deadlineParam
+        ? DEADLINE_WINDOWS.find((option) => option.value === deadlineParam)?.label ?? null
+        : null,
+    ]
+      .filter((item): item is string => Boolean(item))
+      .join(' · ') || 'All opportunities'
+  ).slice(0, 100);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Header */}
@@ -157,16 +212,37 @@ export function OpportunitiesPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowFiltersMobile((prev) => !prev)}
-          aria-expanded={showFiltersMobile}
-          aria-controls="mobile-filters-panel"
-          className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 sm:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-        >
-          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-          {showFiltersMobile ? 'Hide Filters' : 'Filters'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start">
+          {isAuthenticated ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setSaveModalOpen(true)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-700 px-3.5 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+              >
+                <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
+                Save this search
+              </button>
+              <Link
+                to="/saved-searches"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-xs transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <BellRing className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                Saved searches
+              </Link>
+            </>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setShowFiltersMobile((prev) => !prev)}
+            aria-expanded={showFiltersMobile}
+            aria-controls="mobile-filters-panel"
+            className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 sm:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            {showFiltersMobile ? 'Hide Filters' : 'Filters'}
+          </button>
+        </div>
       </div>
 
       {/* Search & Filter Panel */}
@@ -443,6 +519,15 @@ export function OpportunitiesPage() {
           </div>
         )}
       </div>
+
+      <SaveSearchModal
+        open={saveModalOpen}
+        initialName={suggestedSearchName}
+        filters={savedFilters}
+        filterSummary={filterSummary}
+        onClose={() => setSaveModalOpen(false)}
+        onSaved={() => setSaveModalOpen(false)}
+      />
     </div>
   );
 }

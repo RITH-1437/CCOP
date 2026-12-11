@@ -6,7 +6,9 @@ use App\Models\Application;
 use App\Models\Bookmark;
 use App\Models\Notification;
 use App\Models\Opportunity;
+use App\Models\SavedSearch;
 use App\Models\User;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -45,6 +47,59 @@ class NotificationService
 
         foreach ($recipients as $user) {
             if ($this->dispatchToUser($user, $title, $message, 'opportunity', $actionUrl)) {
+                $sentCount++;
+            }
+        }
+
+        return $sentCount;
+    }
+
+    /**
+     * Notify the owner of a saved search about new matching opportunities.
+     *
+     * Existing notifications for the same saved search + opportunity act as a safeguard
+     * against duplicate alerts if the command is retried before timestamps are updated.
+     *
+     * @param  Collection<int, Opportunity>  $opportunities
+     */
+    public function notifySavedSearchMatches(SavedSearch $savedSearch, Collection $opportunities): int
+    {
+        $savedSearch->loadMissing('user.notificationPreference');
+        $opportunities->loadMissing(['category', 'organization']);
+
+        $user = $savedSearch->user;
+
+        if (! $user) {
+            return 0;
+        }
+
+        $title = sprintf('New match for "%s"', $savedSearch->name);
+        $sentCount = 0;
+
+        foreach ($opportunities as $opportunity) {
+            $actionUrl = '/opportunities/' . $opportunity->slug;
+
+            $alreadyNotified = Notification::query()
+                ->where('user_id', $user->id)
+                ->where('type', 'saved_search')
+                ->where('title', $title)
+                ->where('action_url', $actionUrl)
+                ->exists();
+
+            if ($alreadyNotified) {
+                continue;
+            }
+
+            $orgName = $opportunity->organization?->name ?? 'CCOP Partner';
+            $message = sprintf(
+                '%s posted "%s"%s. It matches your saved search "%s".',
+                $orgName,
+                $opportunity->title,
+                $opportunity->deadline ? ' (Deadline: ' . $opportunity->deadline->format('Y-m-d') . ')' : '',
+                $savedSearch->name
+            );
+
+            if ($this->dispatchToUser($user, $title, $message, 'saved_search', $actionUrl)) {
                 $sentCount++;
             }
         }

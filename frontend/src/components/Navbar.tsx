@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Bell,
+  BellRing,
   Bookmark,
   Briefcase,
   ChevronDown,
@@ -308,6 +309,14 @@ export function Navbar() {
                         <UserIcon className="h-4 w-4 text-slate-400" />
                         Profile & Preferences
                       </Link>
+                      <Link
+                        to="/saved-searches"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                      >
+                        <BellRing className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                        Saved Searches
+                      </Link>
                       {isAdmin ? (
                         <Link
                           to="/admin"
@@ -411,6 +420,14 @@ export function Navbar() {
                 >
                   <Bell className="h-4 w-4" />
                   Notifications {unreadCount > 0 ? `(${unreadCount})` : ''}
+                </NavLink>
+                <NavLink
+                  to="/saved-searches"
+                  className={navLinkClass}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <BellRing className="h-4 w-4" />
+                  Saved Searches
                 </NavLink>
                 <NavLink
                   to="/profile"

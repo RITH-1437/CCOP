@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('ccop:collect-opportunities')->hourly();
 Schedule::command('ccop:send-deadline-alerts --days=3')->daily();
+Schedule::command('ccop:send-saved-search-alerts')->hourly();

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Bell,
+  BellRing,
   Bookmark as BookmarkIcon,
   Briefcase,
   Calendar,
@@ -84,6 +85,13 @@ export function DashboardPage() {
             >
               <UserCheck className="h-4 w-4 text-blue-100" />
               Profile & Interests
+            </Link>
+            <Link
+              to="/saved-searches"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+            >
+              <BellRing className="h-4 w-4 text-blue-100" />
+              Saved Searches
             </Link>
             <Link
               to="/opportunities"
